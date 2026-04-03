@@ -1,0 +1,424 @@
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.urgencias-body {
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+}
+
+/* ─── HERO URGENCIAS ─────────────────────────────────── */
+.urgencias-hero {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 60%, #dc2626 100%);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.urgencias-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+}
+
+.urgencias-hero-text h2 {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.urgencias-hero-text p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.875rem;
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+.urgencias-hero-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.urgencias-hero-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ─── GRID ───────────────────────────────────────────── */
+.urgencias-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* ─── BOTÓN PRINCIPAL ────────────────────────────────── */
+.urgencias-btn-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay: 0.05s;
+}
+
+.urgencia-pulse-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.urgencia-pulse-ring {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid rgba(220,38,38,0.3);
+    animation: pulseRing 2s ease-out infinite;
+}
+
+.urgencia-pulse-ring:nth-child(2) {
+    animation-delay: 0.5s;
+    width: 150px;
+    height: 150px;
+}
+
+.urgencia-pulse-ring:nth-child(3) {
+    animation-delay: 1s;
+    width: 180px;
+    height: 180px;
+}
+
+@keyframes pulseRing {
+    0%   { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+.urgencia-main-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(220,38,38,0.5);
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.urgencia-main-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 12px 40px rgba(220,38,38,0.6);
+}
+
+.urgencia-main-btn:active {
+    transform: scale(0.97);
+}
+
+.urgencia-main-btn svg {
+    width: 42px;
+    height: 42px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.urgencia-main-btn.activado {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    box-shadow: 0 8px 32px rgba(22,163,74,0.5);
+    animation: none;
+}
+
+.urgencias-btn-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+}
+
+.urgencias-btn-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 280px;
+}
+
+.urgencias-advertencia {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(220,38,38,0.06);
+    border: 1px solid rgba(220,38,38,0.15);
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    color: #991b1b;
+    line-height: 1.5;
+    width: 100%;
+}
+
+/* ─── INFO PACIENTE ──────────────────────────────────── */
+.urgencias-info-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay: 0.1s;
+}
+
+.urgencias-info-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.urgencias-info-header svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--primary);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.urgencias-info-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+}
+
+.urgencias-dato {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+.urgencias-dato:last-child { border-bottom: none; }
+
+.urgencias-dato-label { color: var(--text-muted); font-weight: 500; }
+.urgencias-dato-valor { color: var(--text); font-weight: 600; text-align: right; }
+
+/* ─── HISTORIAL URGENCIAS ────────────────────────────── */
+.urgencias-historial {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay: 0.15s;
+}
+
+.urgencia-historial-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.urgencia-historial-item:last-child { border-bottom: none; }
+.urgencia-historial-item:hover { background: var(--surface2); }
+
+.urgencia-historial-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(220,38,38,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.urgencia-historial-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: #dc2626;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.urgencia-historial-info { flex: 1; }
+
+.urgencia-historial-fecha {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+    margin-bottom: 2px;
+}
+
+.urgencia-historial-detalle {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+/* ─── MODAL CONFIRMACIÓN ─────────────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,60,0.55);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.93); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.modal-header-urgencia {
+    background: linear-gradient(135deg, #7f1d1d, #dc2626);
+    padding: 28px;
+    text-align: center;
+}
+
+.modal-sirena {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: sirenaFlash 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes sirenaFlash {
+    from { filter: brightness(1); }
+    to   { filter: brightness(1.4) drop-shadow(0 0 8px rgba(255,100,100,0.8)); }
+}
+
+.modal-header-urgencia h3 {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.modal-header-urgencia p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.83rem;
+}
+
+.modal-body-urgencia {
+    padding: 24px 28px;
+}
+
+.alerta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.alerta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.alerta-row span:first-child { color: var(--text-muted); font-weight: 500; }
+.alerta-row span:last-child  { color: var(--text); font-weight: 600; }
+
+.alerta-estado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: rgba(220,38,38,0.06);
+    border: 1px solid rgba(220,38,38,0.2);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    color: #991b1b;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.alerta-estado-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #dc2626;
+    flex-shrink: 0;
+    animation: statusPulse 1s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ─── ANIMACIONES ────────────────────────────────────── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .urgencias-grid { grid-template-columns: 1fr; }
+    .urgencias-hero {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+        padding: 22px 20px;
+    }
+    .urgencias-btn-card { padding: 28px 20px; }
+}

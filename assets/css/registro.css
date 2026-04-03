@@ -1,0 +1,361 @@
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.registro-body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #eef3fc 0%, #dce8f8 50%, #e8f0fb 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    overflow-y: auto;
+}
+
+/* ─── HEADER ─────────────────────────────────────────── */
+.registro-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.registro-logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(26,58,107,0.25);
+    flex-shrink: 0;
+}
+
+.registro-logo-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.registro-logo-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--primary);
+    letter-spacing: -0.4px;
+}
+
+.registro-logo-sub {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* ─── CARD ───────────────────────────────────────────── */
+.registro-card {
+    width: 100%;
+    max-width: 620px;
+    background: rgba(255,255,255,0.97);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay: 0.08s;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.registro-card-topbar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.registro-card-body {
+    padding: 36px 44px 32px;
+}
+
+/* ─── STEPS INDICADOR (2 pasos) ──────────────────────── */
+.steps-indicator {
+    display: flex;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    position: relative;
+}
+
+.step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 55%;
+    right: -55%;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+    transition: background 0.4s ease;
+}
+
+.step-item.completed:not(:last-child)::after {
+    background: var(--primary);
+}
+
+.step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 2px solid var(--border);
+    background: var(--white);
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.step-item.active .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(26,58,107,0.12);
+}
+
+.step-item.completed .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+.step-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.step-item.active .step-label,
+.step-item.completed .step-label {
+    color: var(--primary);
+}
+
+/* ─── SECCIONES DE PASO ──────────────────────────────── */
+.step-section {
+    display: none;
+    animation: stepIn 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.step-section.active { display: block; }
+
+@keyframes stepIn {
+    from { opacity: 0; transform: translateX(18px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.step-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.step-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+}
+
+/* ─── GRID ───────────────────────────────────────────── */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.form-grid .form-group.full {
+    grid-column: 1 / -1;
+}
+
+/* ─── RADIO SEXO ─────────────────────────────────────── */
+.radio-group {
+    display: flex;
+    gap: 8px;
+}
+
+.radio-option {
+    flex: 1;
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--surface2);
+    transition: var(--transition);
+    user-select: none;
+    text-align: center;
+}
+
+.radio-label:hover {
+    border-color: var(--primary-light);
+    color: var(--primary);
+    background: var(--accent-soft);
+}
+
+.radio-option input[type="radio"]:checked + .radio-label {
+    border-color: var(--primary);
+    background: var(--accent-soft);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 0 0 3px rgba(26,58,107,0.1);
+}
+
+/* ─── HINTS ──────────────────────────────────────────── */
+.form-hint {
+    font-size: 0.74rem;
+    color: var(--text-soft);
+    margin-top: 4px;
+}
+
+/* ─── PASSWORD STRENGTH ──────────────────────────────── */
+.password-strength {
+    margin-top: 8px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--border);
+    transition: background 0.3s ease;
+}
+
+.strength-bar.weak   { background: var(--error); }
+.strength-bar.medium { background: var(--warning); }
+.strength-bar.strong { background: var(--success); }
+
+.strength-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 48px;
+    text-align: right;
+}
+
+/* ─── NAV ENTRE PASOS ────────────────────────────────── */
+.step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    gap: 12px;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.registro-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay: 0.15s;
+}
+
+.registro-footer a {
+    color: var(--primary);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.registro-footer a:hover {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+/* ─── TOGGLE PASS ────────────────────────────────────── */
+.toggle-pass {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.toggle-pass svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--text-soft);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: var(--transition);
+}
+
+.toggle-pass:hover { background: var(--bg2); }
+.toggle-pass:hover svg { stroke: var(--primary); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 600px) {
+    .registro-card-body { padding: 26px 20px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .form-group.full { grid-column: 1; }
+    .step-label { display: none; }
+}

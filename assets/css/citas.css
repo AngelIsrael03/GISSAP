@@ -1,0 +1,348 @@
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.citas-body {
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+}
+
+/* ─── FORM NUEVA CITA ────────────────────────────────── */
+.cita-form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.cita-form-topbar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.cita-form-body {
+    padding: 28px 32px;
+}
+
+.cita-form-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.cita-form-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.cita-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+}
+
+.cita-form-grid .form-group.full {
+    grid-column: 1 / -1;
+}
+
+/* ─── HORARIOS DISPONIBLES ───────────────────────────── */
+.horarios-wrapper {
+    margin-top: 4px;
+}
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.horario-btn {
+    padding: 9px 6px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-family: var(--font-body);
+}
+
+.horario-btn:hover:not(:disabled) {
+    border-color: var(--primary-light);
+    background: var(--accent-soft);
+    color: var(--primary);
+}
+
+.horario-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(26,58,107,0.3);
+}
+
+.horario-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.horarios-loading {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.horarios-hint {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hint-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hint-dot span {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* ─── COMPROBANTE ────────────────────────────────────── */
+.comprobante-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,60,0.5);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.comprobante-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.comprobante-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+    padding: 28px 32px;
+    text-align: center;
+    position: relative;
+}
+
+.comprobante-check {
+    width: 56px;
+    height: 56px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.comprobante-check svg {
+    width: 28px;
+    height: 28px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.comprobante-header h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.comprobante-header p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+}
+
+.comprobante-body {
+    padding: 28px 32px;
+}
+
+.comprobante-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.comprobante-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.comprobante-row span:first-child {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.comprobante-row span:last-child {
+    color: var(--text);
+    font-weight: 600;
+    text-align: right;
+    max-width: 60%;
+}
+
+.comprobante-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.comprobante-actions .btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* ─── HISTORIAL ──────────────────────────────────────── */
+.historial-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    animation-delay: 0.1s;
+}
+
+.historial-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+}
+
+.historial-tab {
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: var(--transition);
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: var(--font-body);
+}
+
+.historial-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.historial-tab:hover:not(.active) {
+    color: var(--text);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Tabla responsive */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.citas-full-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.citas-full-table th {
+    padding: 11px 20px;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.citas-full-table td {
+    padding: 14px 20px;
+    font-size: 0.875rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.citas-full-table tr:last-child td { border-bottom: none; }
+.citas-full-table tr:hover td { background: var(--surface2); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .cita-form-body { padding: 22px 18px; }
+    .cita-form-grid { grid-template-columns: 1fr; }
+    .cita-form-grid .form-group.full { grid-column: 1; }
+    .horarios-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
+    .comprobante-card { border-radius: var(--radius-lg); }
+    .comprobante-body { padding: 22px 20px; }
+    .comprobante-header { padding: 22px 20px; }
+}
